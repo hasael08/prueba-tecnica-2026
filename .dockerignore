@@ -1,0 +1,10 @@
+dist
+node_modules
+.git
+.env
+.env.local
+.env.docker
+*.md
+.vscode
+coverage
+.nyc_output
