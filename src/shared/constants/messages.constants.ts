@@ -25,7 +25,7 @@ export const Messages = {
     FOUND: 'Producto encontrado',
     LISTED: (n: number) => `${n} producto(s) encontrado(s)`,
     NOT_FOUND: (id: number) => `Producto con ID ${id} no encontrado`,
-    STATS_RETRIEVED: 'Estadísticas del catálogo obtenidas',
+    EXPORT_SUCCESS: 'Catálogo exportado exitosamente',
   },
 
   Categories: {

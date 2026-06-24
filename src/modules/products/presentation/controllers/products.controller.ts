@@ -11,7 +11,9 @@ import {
   HttpCode,
   HttpStatus,
   UseGuards,
+  Res,
 } from '@nestjs/common';
+import * as express from 'express';
 import {
   ApiTags,
   ApiOperation,
@@ -25,7 +27,7 @@ import { FindAllProductsUseCase } from '../../application/use-cases/find-all-pro
 import { FindProductByIdUseCase } from '../../application/use-cases/find-product-by-id.use-case';
 import { UpdateProductUseCase } from '../../application/use-cases/update-product.use-case';
 import { DeleteProductUseCase } from '../../application/use-cases/delete-product.use-case';
-import { GetProductStatsUseCase } from '../../application/use-cases/get-product-stats.use-case';
+import { ExportProductsUseCase } from '../../application/use-cases/export-products.use-case';
 import { CreateProductDto } from '../../application/dto/create-product.dto';
 import { UpdateProductDto } from '../../application/dto/update-product.dto';
 import { QueryProductsDto } from '../../application/dto/query-products.dto';
@@ -48,7 +50,7 @@ export class ProductsController {
     private readonly findProductByIdUseCase: FindProductByIdUseCase,
     private readonly updateProductUseCase: UpdateProductUseCase,
     private readonly deleteProductUseCase: DeleteProductUseCase,
-    private readonly getProductStatsUseCase: GetProductStatsUseCase,
+    private readonly exportProductsUseCase: ExportProductsUseCase,
   ) {}
 
   /**
@@ -89,18 +91,26 @@ export class ProductsController {
   }
 
   /**
-   * Get catalog statistics (extra endpoint)
+   * Export product catalog to Excel (extra endpoint)
    */
-  @Get('stats')
+  @Get('export')
   @ApiOperation({
-    summary: 'Estadísticas del catálogo (endpoint extra)',
+    summary: 'Exportar catálogo a Excel (endpoint extra)',
     description:
-      'Retorna estadísticas agregadas: total de productos, promedio de precios, productos por categoría, stock bajo, etc.',
+      'Genera y descarga un archivo Excel (.xlsx) con todos los productos del catálogo con formato profesional.',
   })
-  @ApiResponse({ status: 200, description: 'Estadísticas del catálogo' })
-  async getStats(): Promise<ApiResponseDto<any>> {
-    const stats = await this.getProductStatsUseCase.execute();
-    return ApiResponseDto.success(stats, [Messages.Products.STATS_RETRIEVED]);
+  @ApiResponse({ status: 200, description: 'Archivo Excel generado exitosamente' })
+  async export(@Res() res: express.Response): Promise<void> {
+    const buffer = await this.exportProductsUseCase.execute();
+    res.setHeader(
+      'Content-Type',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    );
+    res.setHeader(
+      'Content-Disposition',
+      'attachment; filename="productos_catalogo.xlsx"',
+    );
+    res.send(buffer);
   }
 
   /**

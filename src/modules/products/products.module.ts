@@ -9,7 +9,7 @@ import { FindAllProductsUseCase } from './application/use-cases/find-all-product
 import { FindProductByIdUseCase } from './application/use-cases/find-product-by-id.use-case';
 import { UpdateProductUseCase } from './application/use-cases/update-product.use-case';
 import { DeleteProductUseCase } from './application/use-cases/delete-product.use-case';
-import { GetProductStatsUseCase } from './application/use-cases/get-product-stats.use-case';
+import { ExportProductsUseCase } from './application/use-cases/export-products.use-case';
 import { ProductsController } from './presentation/controllers/products.controller';
 import { CategoriesController } from './presentation/controllers/categories.controller';
 
@@ -28,7 +28,7 @@ import { CategoriesController } from './presentation/controllers/categories.cont
     FindProductByIdUseCase,
     UpdateProductUseCase,
     DeleteProductUseCase,
-    GetProductStatsUseCase,
+    ExportProductsUseCase,
   ],
   exports: [ProductRepository, CategoryRepository],
 })

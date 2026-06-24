@@ -82,6 +82,13 @@ export class ProductRepository {
     await this.repo.update(id, { isActive: false, updatedAt: new Date() });
   }
 
+  async findAllForExport(): Promise<ProductEntity[]> {
+    return this.repo.find({
+      relations: { category: true },
+      order: { id: 'ASC' },
+    });
+  }
+
   async getStats(): Promise<any> {
     const stats = await this.repo
       .createQueryBuilder('product')

@@ -78,7 +78,7 @@ npm run start:dev
 |--------|----------|-------------|
 | `POST` | `/api/products/v1` | Registrar producto |
 | `GET` | `/api/products/v1` | Listar productos (con filtros) |
-| `GET` | `/api/products/v1/stats` | Estadísticas del catálogo ⭐ |
+| `GET` | `/api/products/v1/export` | Exportar catálogo a Excel ⭐ |
 | `GET` | `/api/products/v1/:id` | Buscar producto por ID |
 | `PATCH` | `/api/products/v1/:id` | Actualizar producto |
 | `DELETE` | `/api/products/v1/:id` | Eliminar producto (soft delete) |
@@ -107,7 +107,7 @@ GET /api/products/v1?sort=nombre-ASC&limit=10&page=2&search_by_name=laptop
 
 ## 🔐 Autenticación JWT
 
-- **Access Token:** Duración de **5 minutos** (`JWT_ACCESS_EXPIRATION=5m`)
+- **Access Token:** Duración de **10 minutos** (`JWT_ACCESS_EXPIRATION=5m`)
 - **Refresh Token:** Duración de **7 días** (`JWT_REFRESH_EXPIRATION=7d`)
 - **Logout:** Invalida el token agregándolo a una **blacklist** en base de datos
 - **Refresh:** Valida el refresh token, lo invalida (blacklist), y genera un nuevo par
@@ -122,23 +122,23 @@ GET /api/products/v1?sort=nombre-ASC&limit=10&page=2&search_by_name=laptop
 
 ---
 
-## ⭐ Endpoint extra: Estadísticas del catálogo
+## ⭐ Endpoint extra: Exportación del catálogo a Excel
 
 ```
-GET /api/products/v1/stats
+GET /api/products/v1/export
 ```
 
 **¿Por qué lo elegí?**
 
-En un sistema real de catálogo de productos, un dashboard con métricas es fundamental para la toma de decisiones. Este endpoint devuelve:
+En la gestión administrativa diaria, los encargados del negocio siempre necesitan descargar la información para auditar inventarios, validar datos o crear reportes externos. Este endpoint genera y transmite un archivo Excel (`.xlsx`) con un diseño estético de nivel premium:
 
-- Total de productos (activos e inactivos)
-- Precio promedio, máximo y mínimo
-- Stock total
-- Productos sin stock / con stock bajo (≤ 5 unidades)
-- Desglose por categoría (cantidad, precio promedio, stock)
+- **Fila de cabecera formateada:** En color azul marino con texto blanco en negrita.
+- **Formato de celdas específico:** Formato de moneda (`$#,##0.00`) para precios y enteros (`#,##0`) para el inventario.
+- **Relaciones incluidas:** Se visualiza la categoría asignada y la fecha de creación del producto.
+- **Bordes y alineación:** Bordes claros y alineaciones consistentes (números a la derecha, texto a la izquierda, fechas y códigos centrados).
+- **Control de estados:** Muestra tanto productos activos como inactivos (marcando su estado como "Activo" o "Inactivo") para auditorías completas.
 
-Demuestra capacidad para escribir queries agregadas con `GROUP BY`, `FILTER`, `AVG`, `SUM`, `COUNT` en PostgreSQL a través del QueryBuilder de TypeORM.
+Esto demuestra dominio del manejo de buffers/streams de Node.js y la integración de librerías avanzadas de procesamiento de archivos en memoria como `exceljs`.
 
 ---
 
